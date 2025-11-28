@@ -25,7 +25,7 @@ function renderProducts() {
                 <div class="card-body d-flex flex-column">
                     <h5 class="card-title">${product.name}</h5>
                     <p class="card-text text-muted">${product.description}</p>
-                    <h6 class="card-subtitle mb-2 text-primary">$${product.price.toFixed(2)}</h6>
+                    <h6 class="card-subtitle mb-2 text-primary">₹${product.price.toFixed(2)}</h6>
                     <div class="mt-auto">
                         <button class="btn btn-primary w-100 mb-2" onclick="addToCart(${product.id})">Add to Cart</button>
                         ${isUserAdmin ? `
@@ -79,7 +79,7 @@ function renderCart() {
 
     if (cart.length === 0) {
         cartItemsContainer.innerHTML = '<div class="alert alert-info text-center">Your cart is empty. <a href="shop.html">Start Shopping</a></div>';
-        cartTotalElement.textContent = "$0.00";
+        cartTotalElement.textContent = "₹0.00";
         return;
     }
 
@@ -102,7 +102,7 @@ function renderCart() {
                         <div class="card-body d-flex justify-content-between align-items-center">
                             <div>
                                 <h5 class="card-title mb-1">${product.name}</h5>
-                                <p class="card-text text-muted mb-0">$${product.price.toFixed(2)} x ${item.quantity}</p>
+                                <p class="card-text text-muted mb-0">₹${product.price.toFixed(2)} x ${item.quantity}</p>
                             </div>
                             <div class="d-flex align-items-center gap-3">
                                 <div class="btn-group" role="group">
@@ -119,7 +119,7 @@ function renderCart() {
         `;
     }).join("");
 
-    cartTotalElement.textContent = `$${total.toFixed(2)}`;
+    cartTotalElement.textContent = `₹${total.toFixed(2)}`;
 }
 
 function updateCartQuantity(productId, change) {
