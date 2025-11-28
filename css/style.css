@@ -1,97 +1,85 @@
-/* Material Design Customizations for Bootstrap 5 */
-
 :root {
-    --primary-color: #6200ea; /* Deep Purple */
-    --secondary-color: #03dac6; /* Teal */
-    --surface-color: #ffffff;
-    --background-color: #f5f5f5;
-    --error-color: #b00020;
+    --primary-color: #6200ea;
+    /* Purple Accent */
+    --primary-hover: #3700b3;
+    --bg-color: #121212;
+    /* Dark Background */
+    --card-bg: #1e1e1e;
+    /* Dark Card Background */
+    --text-color: #ffffff;
+    --text-muted: #e0e0e0;
+    /* Much lighter gray for dark mode visibility */
+    --border-color: #333333;
 }
 
 body {
-    background-color: var(--background-color);
-    font-family: 'Roboto', sans-serif; /* Ensure Roboto is loaded in HTML */
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Roboto', sans-serif;
 }
 
-/* Material Cards */
-.card {
-    border: none;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-    transition: box-shadow 0.3s ease-in-out;
-    background-color: var(--surface-color);
+/* Navbar */
+.navbar {
+    background: linear-gradient(90deg, #4a148c 0%, #6200ea 100%);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 }
 
-.card:hover {
-    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: 1px;
 }
 
-.card-img-top {
-    border-top-left-radius: 8px;
-    border-top-right-radius: 8px;
-    height: 200px;
-    object-fit: cover;
+.nav-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+    transition: color 0.3s;
 }
 
-/* Material Buttons */
-.btn {
-    text-transform: uppercase;
-    font-weight: 500;
-    letter-spacing: 0.5px;
-    border-radius: 4px;
-    padding: 0.5rem 1rem;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-    transition: all 0.2s;
+.nav-link:hover {
+    color: #fff !important;
 }
 
+/* Buttons */
 .btn-primary {
     background-color: var(--primary-color);
     border-color: var(--primary-color);
 }
 
 .btn-primary:hover {
-    background-color: #3700b3;
-    border-color: #3700b3;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+    box-shadow: 0 6px 20px rgba(98, 0, 234, 0.6);
+    transform: translateY(-2px);
 }
 
-.btn-secondary {
-    background-color: var(--secondary-color);
-    border-color: var(--secondary-color);
-    color: #000;
+.btn-warning {
+    color: #fff;
 }
 
-/* Floating Action Button (Optional but requested) */
-.fab {
-    position: fixed;
-    bottom: 2rem;
-    right: 2rem;
-    border-radius: 50%;
-    width: 56px;
-    height: 56px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
-    z-index: 1000;
-}
-
-/* Form Inputs */
+/* Forms */
 .form-control {
-    border-radius: 4px 4px 0 0;
-    border: none;
-    border-bottom: 2px solid #ccc;
-    background-color: #f5f5f5;
+    background-color: #2c2c2c;
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
 }
 
 .form-control:focus {
-    background-color: #e0e0e0;
+    background-color: #333;
     border-color: var(--primary-color);
-    box-shadow: none;
+    color: var(--text-color);
+    box-shadow: 0 0 0 0.25rem rgba(98, 0, 234, 0.25);
 }
 
-.form-floating > label {
-    color: #666;
+.form-control::placeholder {
+    color: #aaa;
+}
+
+.form-floating label {
+    color: #aaa;
+}
+
+.form-floating>.form-control:focus~label,
+.form-floating>.form-control:not(:placeholder-shown)~label {
+    color: #aaa;
 }
 
 /* Snackbar */
@@ -104,11 +92,11 @@ body {
     border-radius: 4px;
     padding: 16px;
     position: fixed;
-    z-index: 1;
+    z-index: 1000;
     left: 50%;
     bottom: 30px;
     transform: translateX(-50%);
-    font-size: 1rem;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
 }
 
 #snackbar.show {
@@ -117,21 +105,155 @@ body {
 }
 
 @keyframes fadein {
-    from {bottom: 0; opacity: 0;}
-    to {bottom: 30px; opacity: 1;}
+    from {
+        bottom: 0;
+        opacity: 0;
+    }
+
+    to {
+        bottom: 30px;
+        opacity: 1;
+    }
 }
 
 @keyframes fadeout {
-    from {bottom: 30px; opacity: 1;}
-    to {bottom: 0; opacity: 0;}
+    from {
+        bottom: 30px;
+        opacity: 1;
+    }
+
+    to {
+        bottom: 0;
+        opacity: 0;
+    }
 }
 
-/* Navbar */
-.navbar {
-    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-    background-color: var(--primary-color) !important;
+/* Utilities & Overrides */
+.text-primary {
+    color: #b388ff !important;
+    /* Lighter purple for text visibility */
 }
 
-.navbar-dark .navbar-brand, .navbar-dark .nav-link {
-    color: #fff !important;
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+.dropdown-item-text {
+    color: #ffffff !important;
+}
+
+.dropdown-menu-dark {
+    background-color: #2c2c2c;
+    border-color: #444;
+}
+
+.card-title,
+.card-text {
+    color: #ffffff;
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    /* Darker, more abstract background image for better text contrast */
+    background-image: url('https://images.unsplash.com/photo-1557821552-17105176677c?q=80&w=2064&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    margin-bottom: 3rem;
+    border-radius: 0 0 20px 20px;
+    overflow: hidden;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    /* Stronger overlay */
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    animation: fadeInUp 1s ease-out;
+    padding: 20px;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.hero-subtitle {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+    color: #f0f0f0;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Enhanced Cards */
+.card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    height: 100%;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+    border-color: var(--primary-color);
+}
+
+.card-img-top {
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.card:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+.bg-dark-card {
+    background-color: var(--card-bg);
+}
+
+.btn-lg {
+    padding: 0.8rem 2.5rem;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
 }

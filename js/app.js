@@ -52,43 +52,68 @@ function showSnackbar(message) {
 }
 
 function renderNavbar() {
+    const navbarCollapse = document.getElementById("navbarNav");
     const user = getLoggedInUser();
-    const navbarNav = document.getElementById("navbarNav");
+    // Helper to get cart count safely
+    const getCartCount = () => {
+        const cartKey = `cart_${user}`;
+        const cart = JSON.parse(localStorage.getItem(cartKey)) || [];
+        return cart.reduce((sum, item) => sum + item.quantity, 0);
+    };
+    const cartCount = user ? getCartCount() : 0;
 
-    if (!navbarNav) return;
+    // Update Brand Name if present (for static HTML files that might have it hardcoded differently)
+    const brand = document.querySelector('.navbar-brand');
+    if (brand) brand.textContent = "JubiCart";
 
-    let html = `
-        <ul class="navbar-nav ms-auto">
+    if (!navbarCollapse) return;
+
+    let links = `
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
             <li class="nav-item">
                 <a class="nav-link" href="index.html">Home</a>
             </li>
-    `;
-
-    if (user) {
-        html += `
             <li class="nav-item">
                 <a class="nav-link" href="shop.html">Shop</a>
             </li>
+    `;
+
+    if (user && isAdmin()) {
+        links += `
             <li class="nav-item">
-                <a class="nav-link" href="cart.html">Cart</a>
+                <a class="nav-link" href="add-product.html">Add Product</a>
             </li>
         `;
+    }
 
-        if (isAdmin()) {
-            html += `
-                <li class="nav-item">
-                    <a class="nav-link" href="add-product.html">Add Product</a>
-                </li>
-            `;
-        }
+    links += `</ul>`;
 
-        html += `
-            <li class="nav-item">
-                <a class="nav-link" href="#" onclick="logout()">Logout (${user})</a>
+    // Right side icons
+    links += `<ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-center">`;
+
+    if (user) {
+        links += `
+            <li class="nav-item me-3">
+                <a class="nav-link position-relative" href="cart.html">
+                    <i class="fas fa-shopping-cart fa-lg"></i>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" style="font-size: 0.7rem;">
+                        ${cartCount}
+                    </span>
+                </a>
+            </li>
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="fas fa-user-circle fa-lg me-1"></i>
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark" aria-labelledby="navbarDropdown">
+                    <li><span class="dropdown-item-text text-muted" style="font-size: 0.9rem;">${user}</span></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item text-danger" href="#" onclick="logout()">Logout</a></li>
+                </ul>
             </li>
         `;
     } else {
-        html += `
+        links += `
             <li class="nav-item">
                 <a class="nav-link" href="login.html">Login</a>
             </li>
@@ -98,8 +123,9 @@ function renderNavbar() {
         `;
     }
 
-    html += `</ul>`;
-    navbarNav.innerHTML = html;
+    links += `</ul>`;
+
+    navbarCollapse.innerHTML = links;
 }
 
 // --- Initialization ---

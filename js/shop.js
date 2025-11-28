@@ -67,6 +67,7 @@ function addToCart(productId) {
     }
 
     saveCart(cart);
+    renderNavbar(); // Update navbar cart count immediately
     showSnackbar("Added to cart!");
 }
 
@@ -126,6 +127,7 @@ function updateCartQuantity(productId, change) {
     const item = cart.find(i => i.productId === productId);
 
     if (item) {
+        item.quantity += change;
         if (item.quantity <= 0) {
             cart = cart.filter(i => i.productId !== productId);
         }
@@ -154,9 +156,4 @@ function checkout() {
     renderCart();
     alert("Order Placed Successfully!");
     window.location.href = "shop.html"; // Optional: redirect to shop
-}
-
-function resetProducts() {
-    localStorage.removeItem("products");
-    location.reload();
 }
